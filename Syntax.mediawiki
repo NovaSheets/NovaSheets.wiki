@@ -30,7 +30,7 @@ Variables are referenced using a dollar sign (<code>$</code>) followed by the va
 
 Arguments (''added in 0.2.0'') are specified by appending a pipe (<code>|</code>) to the variable name and then writing the parameter name followed by an equals sign (<code>=</code>) and then the argument contents. For example, if variable <code>border</code> has parameter <code>color</code> specified in the front matter, this can be set to <code>blue</code> by writing <code>$(border|color=blue)</code>, which, when using the code at the end of the above section, outputs <code>1px solid blue</code>.
 
-NovaSheets has many built-in variables and functions available for use; see [[Syntax/Default Variables]] for documentation.
+NovaSheets has many built-in variables and functions available for use; see [[Default variables]] for documentation.
 
 = Mathematical operators =
 ''(Added in 0.3.0)''
