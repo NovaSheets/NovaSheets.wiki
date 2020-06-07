@@ -57,6 +57,6 @@ NovaSheets implements single-line comments using double slashes (<code>//</code>
 Newlines and redundant spaces anywhere in the document are removed by the preprocessor in the output CSS.
 
 = Notes =
-* <a id="ver-0.1.1"></a> Added in [[Changelog#011|0.1.1]]
-* <a id="ver-0.2.0"></a> Added in [[Changelog#020|0.2.0]]
-* <a id="ver-0.3.0"></a> Added in [[Changelog#030|0.3.0]]
+* <a id="ver-0.1.1">[1]</a> Added in [[Changelog#011|0.1.1]].
+* <a id="ver-0.2.0">[2]</a> Added in [[Changelog#020|0.2.0]].
+* <a id="ver-0.3.0">[3]</a> Added in [[Changelog#030|0.3.0]].
