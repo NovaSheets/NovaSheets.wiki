@@ -1,12 +1,14 @@
 This page describes the basic syntax of NovaSheets.
 
 = Layout =
+
 There are two main sections to a NovaSheets document: the front matter and the contents, which are separated in the code by three hyphens (<code>---</code>) on its own line. The front matter is where variables are declared, while the contents is what is outputted with NovaSheets code parsed into CSS.
-<code>`</code>
+
+<pre>
 <FRONT MATTER>
 ---
 <CONTENTS>
-<code>`</code>
+<pre>
 
 = Variables =
 
