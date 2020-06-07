@@ -1,0 +1,256 @@
+NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the form of a variety of functions. The following is a list of these and their syntax
+
+= Mathematics =
+
+== @abs ==
+'''Syntax:''' <code>$( @abs | <num> )</code>
+
+'''Result:''' Outputs the absolute value of <code>num</code>
+
+'''Example:''' <code>$( @abs | -2 )</code> -> <code>2</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @acos ==
+'''Syntax:''' <code>$( @acos | <num> )</code>
+
+'''Result:''' Outputs the arccosine of <code>num</code>
+
+'''Example:''' <code>$( @acos | 0 )</code> -> <code>1.5707963267948966</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @asin ==
+'''Syntax:''' <code>$( @asin | <num> )</code>
+
+'''Result:''' Outputs the arcsine of <code>num</code>
+
+'''Example:''' <code>$( @asin | 0.5 )</code> -> <code>0.5235987755982989</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @atan ==
+'''Syntax:''' <code>$( @atan | <num> )</code>
+
+'''Result:''' Outputs the arctangent of <code>num</code>
+
+'''Example:''' <code>$( @atan | 10 )</code> -> <code>1.4711276743037347</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @e ==
+'''Syntax:''' <code>$( @e )</code>
+
+'''Result:''' Outputs e (2.71828...)
+
+'''Example:''' <code>$( @e )</code> -> <code>2.718281828459045</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @ceil ==
+'''Syntax:''' <code>$( @ceil | <num> )</code>
+
+'''Result:''' Rounds <code>num</code> up to the nearest integer
+
+'''Example:''' <code>$( @ceil | 4.2 )</code> -> <code>5</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @clamp ==
+'''Syntax:''' <code>$( @clamp | <val> | <min> | <max>)</code>
+
+'''Result:''' Outputs <code>val</code> only if it is between <code>min</code> and <code>max</code>, otherwise outputs either <code>min</code> or <code>max</code>, whichever is closer to <code>val</code>.<code>$( @clamp | 1.4 | 2 | 5 )</code> -> <code>2</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @cos ==
+'''Syntax:''' <code>$( @cos | <num> )</code>
+
+'''Result:''' Outputs the cosine of <code>num</code> in radians
+
+'''Example:''' <code>$( @cos | 0 )</code> -> <code>1</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @floor ==
+'''Syntax:''' <code>$( @floor | <num> )</code>
+
+'''Result:''' Rounds <code>num</code> down to the nearest integer
+
+'''Example:''' <code>$( @floor | 3.8 )</code> -> <code>3</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @log ==
+'''Syntax:''' <code>$( @log | <val> )</code>
+
+'''Result:''' Outputs the logarithm (base 10) of <code>val</code>
+
+'''Example:''' <code>$( @log | 100 )</code> -> <code>2</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @max ==
+'''Syntax:''' <code>$( @max | <num> | <b> | ...)</code>
+
+'''Result:''' Outputs the maximum value of its arguments
+
+'''Example:''' <code>$( @max | 2 | 7 | 5 )</code> -> <code>7</code>;
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @min ==
+'''Syntax:''' <code>$( @min | <num> | <b> | ...)</code>
+
+'''Result:''' Outputs the minimum value of its arguments
+
+'''Example:''' <code>$( @min | 1 | 2 | 3 )</code> -> <code>1</code>;
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @mod ==
+'''Syntax:''' <code>$( @mod | <num> | <b> )</code>
+
+'''Result:''' Outputs <code>num</code> modulo <code>b</code>
+
+'''Example:''' <code>$( @mod | 10 | 6 )</code> -> <code>4</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @pi ==
+'''Syntax:''' <code>$( @pi)</code>
+
+'''Result:''' Outputs pi (3.14159...)
+
+'''Example:''' <code>$( @pi )</code> -> <code>3.141592653589793</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @root ==
+'''Syntax:''' <code>$( @root | <n> | <val> )</code>
+
+'''Result:''' Outputs the <code>n</code>th root of <code>val</code>
+
+'''Example:''' <code>$( @root | 3 | 27 )</code> -> <code>3</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @round ==
+'''Syntax:''' <code>$( @round | <val> | <num> )</code>
+
+'''Result:''' Rounds <code>val</code> to <code>num</code> decimal places
+
+'''Example:''' <code>$( @round | $(@pi) | 5 )</code> -> <code>3.14159</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @sin ==
+'''Syntax:''' <code>$( @sin | <num> )</code>
+
+'''Result:''' Outputs the sine of <code>num</code> in radians
+
+'''Example:''' <code>$( @sin | 0.5''$(@pi) )</code> -> <code>1</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @tan ==
+'''Syntax:''' <code>$( @tan | <num> )</code>
+
+'''Result:''' Outputs the tangent of <code>num</code> in radians
+
+'''Example:''' <code>$( @tan | 12 )</code> -> <code>-0.6358599286615808</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+= Logic =
+
+== @if ==
+'''Syntax:''' <code>$( @if | <test> | <iftrue> | <iffalse>)</code>
+
+'''Result:''' Outputs the either content of <code>iftrue</code> if <code>test</code> resolves to boolean "true" or <code>iffalse</code> if it resolves to false. Allowed values for <code>test</code> are <code>false</code>, <code>null</code>,<ref name="v0.3.1">Added in 0.3.1.</ref> <code>undefined</code>, <code>NaN</code>, or an empty string for "false"; everything else resolves to "true". Allowed operators for <code>test</code> include <code>==</code>, <code><</code>, and <code>></code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+= Text =
+
+== @encode ==
+'''Syntax:''' <code>$( @encode | <string> )</code>
+
+'''Result:''' Encodes <code>string</code> as a URL segment
+
+'''Example:''' <code>$( @encode | <text>=true )</code> -> <code>%3Ctext%3E%3Dtrue</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @length ==
+'''Syntax:''' <code>$( @length | <string> )</code>
+
+'''Result:''' Outputs the length of <code>string</code>
+
+'''Example:''' <code>$( @length | 123456 )</code> -> <code>6</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @replace ==
+'''Syntax:''' <code>$( @replace | <string> | <find> | <replace> )</code>
+
+'''Result:''' Replaces all instances of <code>find</code> in <code>string</code> with <code>replace</code>
+
+'''Example:''' <code>$( @replace | <t>3xt | 3 | <e> )</code> -> <code>text</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+= Color =
+
+== @color ==
+'''Syntax:''' <code>$( @color | <type> | <args> )</code>
+
+'''Result:''' Outputs a CSS color depending on the value of <code>type</code> (see subsections below)
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+=== hash ===
+'''Syntax:''' <code>$( @color | hash | <val> )</code>
+
+'''Result:''' Converts <code>val</code> into a hash (hexidecimal) color
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+=== rgb ===
+'''Syntax:''' <code>$( @color | rgb | <r> | <g> | <b> )</code>
+
+'''Result:''' Outputs CSS color function <code>rgb(<r>,<g>,<b>)</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+=== rgba ===
+'''Syntax:''' <code>$( @color | rgba | <r> | <g> | <b> | <a>)</code>
+
+'''Result:''' Outputs CSS color function <code>rgba(<r>,<g>,<b>,<a>)</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+=== hsl ===
+'''Syntax:''' <code>$( @color | hsl | <h> | <s> | <l>)</code>
+
+'''Result:''' Outputs CSS color function <code>hsl(<h>,<s>,<l>)</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+=== hsla ===
+'''Syntax:''' <code>$( @color | <hsla> | <h> | <s> | <l> | <a>)</code>
+
+'''Result:''' Outputs CSS color function <code>hsla(<h>,<s>,<l>,<a>)</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+== @colorpart ==
+'''Syntax:''' <code>$( @colorpart | <part> | <color> )</code>
+
+'''Result:''' Outputs CSS color segment <code>part</code> from outputted color function <code>color</code><br>
+Accepted values for <code>part</code>: <code>red</code> (<code>r</code>), <code>green</code> (<code>g</code>), <code>blue</code> (<code>b</code>), or <code>alpha</code> (<code>num</code>) for hex or RGB(A) colors; <code>hue</code> (<code>h</code>), <code>saturation</code> (<code>s</code>), <code>lightness</code> (<code>l</code>), or <code>alpha</code> (<code>num</code>) from HSL(A) colors.
+
+'''Added:''' [[Changelog#030|0.3.0]]
+
+= Notes =
+<references/>
