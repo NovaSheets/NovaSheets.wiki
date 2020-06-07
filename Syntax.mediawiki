@@ -19,10 +19,10 @@ Variables can have up to 10 arguments attached to them (''added in 0.2.0''). Arg
 Each variable houses the lines below it as its contents, all the way up until another variable declaration. The contents of each variable can be anything at all; the content is just substituted in to the CSS content by a simple replacement. Arguments are referenced similar to variables but using square brackets instead of parentheses (<code>$[ ]</code>); for example, <code>2px $[type]</code> references declared argument <code>type</code>. Valid contents of a variable include <code>text-align: left</code>, <code>$(previous-variable) center</code>, <code>$[width] $[height]</code>, and <code>rgb(128, 64, 255)</code>.
 
 In the following example, a variable called <code>border</code> is declared, with its first parameter called <code>color</code>, and its contents being <code>1px solid</code> followed by whatever the <code>color</code> parameter is set to (see the section below):
-<code>`</code>
+<pre>
 @var border | color
   1px solid $[color]
-<code>`</code>
+</pre>
 
 == Using variables ==
 
@@ -35,7 +35,7 @@ NovaSheets has many built-in variables and functions available for use; see [[De
 = Mathematical operators =
 ''(Added in 0.3.0)''
 
-NovaSheets supports manipulating numerals using raw mathematical operators. These operators are exponentation (<code>^</code> or <code>'''</code>), multiplication (<code>*</code>), division (<code>/</code>), addition (<code>+</code>), and subtraction (<code>-</code>). Order of operations applies in that order; parentheses (<code>( )</code>) can be used to force a change in the order of operations. Example: <code>1+(2'''3-4)/5</code> -> <code>1.8</code>.
+NovaSheets supports manipulating numerals using raw mathematical operators. These operators are exponentation (<code>^</code> or <code>**</code>), multiplication (<code>*</code>), division (<code>/</code>), addition (<code>+</code>), and subtraction (<code>-</code>). Order of operations applies in that order; parentheses (<code>( )</code>) can be used to force a change in the order of operations. Example: <code>1+(2**3-4)/5</code> -> <code>1.8</code>.
 
 = Parser constants =
 ''(Added in 0.3.0)''
@@ -50,4 +50,4 @@ NovaSheets implements single-line comments using double slashes (<code>//</code>
 
 = Whitespace =
 
-Newlines in the front matter and redundant spaces anywhere in the document are removed by the preprocessor in the output CSS.
+Newlines and redundant spaces anywhere in the document are removed by the preprocessor in the output CSS.
