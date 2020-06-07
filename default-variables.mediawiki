@@ -1,0 +1,86 @@
+NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the form of a variety of functions. The following is a list of these and their syntax.
+
+= Mathematics =
+== @abs ==
+* <code>$( @abs | a )</code>: Outputs the absolute value of <code>a</code>. Example: <code>$( @abs | -2 )</code> -> <code>2</code>.
+
+== @acos ==
+* <code>$( @acos | a )</code>: Outputs the arccosine of <code>a</code>. Example: <code>$( @acos | 0 )</code> -> <code>1.5707963267948966</code>.
+
+== @asin ==
+* <code>$( @asin | a )</code>: Outputs the arcsine of <code>a</code>. Example: <code>$( @asin | 0.5 )</code> -> <code>0.5235987755982989</code>.
+
+== @atan ==
+* <code>$( @atan | a )</code>: Outputs the arctangent of <code>a</code>. Example: <code>$( @atan | 10 )</code> -> <code>1.4711276743037347</code>.
+
+== @e ==
+* <code>$( @e )</code>: Outputs e (2.71828...). Example: <code>$( @e )</code> -> <code>2.718281828459045</code>.
+
+== @ceil ==
+* <code>$( @ceil | a )</code>: Rounds <code>a</code> up to the nearest integer. Example: <code>$( @ceil | 4.2 )</code> -> <code>5</code>.
+
+== @clamp ==
+* <code>$( @clamp | val | min | max)</code>: Outputs <code>val</code> only if it is between <code>min</code> and <code>max</code>, otherwise outputs either <code>min</code> or <code>max</code>, whichever is closer to <code>val</code>.<code>$( @clamp | 1.4 | 2 | 5 )</code> -> <code>2</code>.
+
+== @cos ==
+* <code>$( @cos | a )</code>: Outputs the cosine of <code>a</code> in radians. Example: <code>$( @cos | 0 )</code> -> <code>1</code>.
+
+== @floor ==
+* <code>$( @floor | a )</code>: Rounds <code>a</code> down to the nearest integer. Example: <code>$( @floor | 3.8 )</code> -> <code>3</code>.
+
+== @log ==
+* <code>$( @log | val )</code>: Outputs the logarithm (base 10) of <code>val</code>. Example: <code>$( @log | 100 )</code> -> <code>2</code>.
+
+== @max ==
+* <code>$( @max | a | b | ...)</code>: Outputs the maximum value of its arguments. Example: <code>$( @max | 2 | 7 | 5 )</code> -> <code>7</code>;
+
+== @min ==
+* <code>$( @min | a | b | ...)</code>: Outputs the minimum value of its arguments. Example: <code>$( @min | 1 | 2 | 3 )</code> -> <code>1</code>;
+
+== @mod ==
+* <code>$( @mod | a | b )</code>: Outputs <code>a</code> modulo <code>b</code>. Example: <code>$( @mod | 10 | 6 )</code> -> <code>4</code>.
+
+== @pi ==
+* <code>$( @pi)</code>: Outputs pi (3.14159...). Example: <code>$( @pi )</code> -> <code>3.141592653589793</code>.
+
+== @root ==
+* <code>$( @root | n | val )</code>: Outputs the <code>n</code>th root of <code>val</code>. Example: <code>$( @root | 3 | 27 )</code> -> <code>3</code>.
+
+== @round ==
+* <code>$( @round | val | num )</code>: Rounds <code>val</code> to <code>num</code> decimal places. Example: <code>$( @round | $(@pi) | 5 )</code> -> <code>3.14159</code>.
+
+== @sin ==
+'' <code>$( @sin | a )</code>: Outputs the sine of <code>a</code> in radians. Example: <code>$( @sin | 0.5''$(@pi) )</code> -> <code>1</code>.
+
+== @tan ==
+* <code>$( @tan | a )</code>: Outputs the tangent of <code>a</code> in radians. Example: <code>$( @tan | 12 )</code> -> <code>-0.6358599286615808</code>.
+
+= Logic =
+
+== @if ==
+<code>$( @if | test | iftrue | iffalse)</code>: Outputs the either content of <code>iftrue</code> if <code>test</code> resolves to boolean "true" or <code>iffalse</code> if it resolves to false. Allowed values for <code>test</code> are <code>false</code>, <code>null</code> (''0.3.1+*), <code>undefined</code>, <code>NaN</code>, or an empty string for "false"; everything else resolves to "true". Allowed operators for <code>test</code> include <code>==</code>, <code><</code>, and <code>></code>.
+
+= Text =
+
+== @encode ==
+* <code>$( @encode | string )</code>: Encodes <code>string</code> as a URL segment. Example: <code>$( @encode | <text>=true )</code> -> <code>%3Ctext%3E%3Dtrue</code>.
+
+== @length ==
+* <code>$( @length | string )</code>: Outputs the length of <code>string</code>. Example: <code>$( @length | 123456 )</code> -> <code>6</code>.
+
+== @replace ==
+* <code>$( @replace | string | find | replace )</code>: Replaces all instances of <code>find</code> in <code>string</code> with <code>replace</code>. Example: <code>$( @replace | t3xt | 3 | e )</code> -> <code>text</code>.
+
+= Color =
+
+== @color ==
+* <code>$( @color | type | ... )</code>: Outputs a CSS color.
+** <code>$( @color | hash | val )</code>: Converts <code>val</code> into a hash (hexidecimal) color.
+** <code>$( @color | rgb | r | g | b )</code>: Outputs CSS color function <code>rgb(r,g,b)</code>.
+** <code>$( @color | rgba | r | g | b | a)</code>: Outputs CSS color function <code>rgba(r,g,b,a)</code>.
+** <code>$( @color | hsl | h | s | l)</code>: Outputs CSS color function <code>hsl(h,s,l)</code>.
+** <code>$( @color | hsla | h | s | l | a)</code>: Outputs CSS color function <code>hsla(h,s,l)</code>.
+
+== @colorpart ==
+* <code>$( @colorpart | part | color )</code>: Outputs CSS color segment <code>part</code> from outputted color function <code>color</code>.
+** Accepted values for <code>part</code>: <code>red</code> (<code>r</code>), <code>green</code> (<code>g</code>), <code>blue</code> (<code>b</code>), or <code>alpha</code> (<code>a</code>) for hex or RGB(A) colors; <code>hue</code> (<code>h</code>), <code>saturation</code> (<code>s</code>), <code>lightness</code> (<code>l</code>), or <code>alpha</code> (<code>a</code>) from HSL(A) colors.
