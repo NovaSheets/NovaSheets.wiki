@@ -28,4 +28,4 @@ For a demonstration of NovaSheets in a live context, see [this demo page](https:
 ## Syntax
 *Main page: [Syntax](Syntax)*
 
-NovaSheets [variables](Syntax#Variables) are created by starting a line in the front matter (content above `---`) with `@var ` followed by the variable name (for example, `@var <variable name>`), with the variable contents found on the lines beneath. Variables are subtituted using the format `$(variable name | <argument1> | <argument2> | ...)`. A variety of build-in variables and functions are available, many of with are mathematical functions.
+NovaSheets [variables](Syntax#Variables) are created by starting a line in the front matter (content above `---`) with `@var ` followed by the variable name (for example, `@var <variable name>`), with the variable contents found on the lines beneath. Variables are subtituted using the format `$(variable name | <param1> = <argument1> | <param2> = <argument2> | ...)` (leading and trailing spaces are optional). A variety of [build-in variables and functions](Default-variables) are available, many of with are mathematical functions.
