@@ -118,13 +118,22 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 == @pi ==
-'''Syntax:''' <code>$( @pi)</code>
+'''Syntax:''' <code>$( @pi )</code>
 
 '''Result:''' Outputs pi (3.14159...)
 
 '''Example:''' <code>$( @pi )</code> -> <code>3.141592653589793</code>
 
 '''Added:''' [[Changelog#030|0.3.0]]
+
+== @percent ==
+'''Syntax:''' <code>$( @percent | <num> )</code>
+
+'''Result:''' Outputs <code>num</code> as a percentage.
+
+'''Example:''' <code>$( @percent | 0.5 )</code> -> <code>50%</code>
+
+'''Added:''' [[Changelog#034|0.3.4]]
 
 == @root ==
 '''Syntax:''' <code>$( @root | <n> | <val> )</code>
