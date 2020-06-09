@@ -35,16 +35,16 @@ Valid contents of a variable include <code>text-align: left</code>, <code>$(prev
 In the following example, a variable called <code>border</code> is declared, with its first parameter called <code>color</code>, and its contents being <code>1px solid</code> followed by whatever the <code>color</code> parameter is set to (see the section below):
 <pre>
 @var border | color
-  1px solid $[color]
+    1px solid $[color]
 </pre>
 
 == Using variables ==
 
 <pre>
-$( <variable name> | <param1>=<argument1> [| <param2>=<argument2>] [| ...] )
+$( <variable name> [| <param1>=<argument1>] [| <param2>=<argument2>] [| ...] )
 </pre>
 
-Variables are referenced using a dollar sign (<code>$</code>) followed by the variable name in parentheses (<code>( )</code>). For example, variable <code>test1</code> would be called by writing <code>$(test1)</code>. Variables can be used anywhere in the document, including in the front matter, and can be nested<sup>[[Syntax#ver-0.1.1|[1] ]]</sup> up to the maximum recursion count<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> (see [[Syntax#Parser constants|§&nbsp;Parser constants]] below).
+Variables are referenced using a dollar sign (<code>$</code>) followed by the variable name in parentheses (<code>( )</code>). For example, variable <code>test1</code> would be called by writing <code>$(test1)</code>. Variables can be used anywhere in the document, including in the front matter, and can be nested<sup>[[Syntax#ver-0.1.1|[1] ]]</sup> up to the maximum recursion count (see [[Syntax#Parser constants|§&nbsp;Parser constants]] below).
 
 NovaSheets has many built-in variables and functions available for use;<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> see [[Default variables]] for documentation.
 
