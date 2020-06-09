@@ -2,17 +2,22 @@ This page describes the basic syntax of NovaSheets.
 
 = Layout =
 
-There are two main sections to a NovaSheets document: the front matter and the contents, which are separated in the code by three hyphens (<code>---</code>) on its own line. The front matter is where variables are declared, while the contents is what is outputted with NovaSheets code parsed into CSS.
-
 <pre>
 <FRONT MATTER>
 ---
 <CONTENTS>
 </pre>
 
+There are two main sections to a NovaSheets document: the front matter and the contents, which are separated in the code by three hyphens (<code>---</code>) on its own line. The front matter is where variables are declared, while the contents is what is outputted with NovaSheets code parsed into CSS.
+
 = Variables =
 
 == Declaring variables ==
+
+<pre>
+@var <variable name> | <param1> | [<param2>] | ...
+<variable contents>
+</pre>
 
 NovaSheets variables are created by starting a line in the front matter with <code>@var </code>. Anything after that space will be the name of the variable. For example, <code>@var test</code> creates a new variable called "test". Variables can have any name; the only limitations are that using parentheses may not work correctly due to how NovaSheets are parsed. <code>myvar</code>, <code>my_var</code>, <code>my var</code>, and <code>my♦var!</code> are all valid variable names.
 
@@ -31,6 +36,8 @@ In the following example, a variable called <code>border</code> is declared, wit
 
 == Using variables ==
 
+`$( <variable name> | <param1>=<argument1> | [<param2>=<argument2>] | ... )`
+
 Variables are referenced using a dollar sign (<code>$</code>) followed by the variable name in parentheses (<code>( )</code>). For example, variable <code>test1</code> would be called by writing <code>$(test1)</code>. Variables can be used anywhere in the document, including in the front matter, and can be nested<sup>[[Syntax#ver-0.1.1|[1] ]]</sup> up to the maximum recursion count<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> (see [[Syntax#Parser constants|§&nbsp;Parser constants]] below).
 
 NovaSheets has many built-in variables and functions available for use;<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> see [[Default variables]] for documentation.
@@ -43,18 +50,24 @@ Arguments<sup>[[Syntax#ver-0.2.0|[2] ]]</sup> are specified by appending a pipe 
 NovaSheets supports manipulating numerals using raw mathematical operators.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> These operators are exponentation (<code>^</code> or <code>**</code>), multiplication (<code>*</code>), division (<code>/</code>), addition (<code>+</code>), and subtraction (<code>-</code>). Order of operations applies in that order; parentheses (<code>( )</code>) can be used to force a change in the order of operations. Example: <code>1+(2**3-4)/5</code> -> <code>1.8</code>.
 
 = Parser constants =
+`@const (MAX_RECURSION|MAX_ARGUMENTS) <value>`
 
 The parser contains two constants, <code>MAX_RECURSION</code> and <code>MAX_ARGUMENTS</code>, which affect how NovaSheets code is parsed. Either one of these constants can be modified by using the <code>@const</code> keyword in the front matter of the document.
-* <code>@const MAX_RECURSION <number></code> controls how many times variable nesting, math, etc, will be iterated over; defaults to <code>50</code>.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup>
-* <code>@const MAX_ARGUMENTS <number></code> controls the maximum number of arguments a variable can have; defaults to <code>10</code>.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup>
+* <code>@const MAX_RECURSION <number></code> (integer): controls how many times variable nesting, math, etc, will be iterated over; defaults to <code>50</code>.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup>
+* <code>@const MAX_ARGUMENTS <number></code> (integer): controls the maximum number of arguments a variable can have; defaults to <code>10</code>.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup>
 
 = Comments =
 
-NovaSheets implements single-line comments using double slashes (<code>//</code>) alongside CSS's block comments <code>/'' ''/</code>. Single-line comments are removed by the parser while CSS block comments remain in the output. Note that the slashes must be prefaced with a space (<code> </code>) to prevent URLs being treated as comments. For instance, <code>@var themeColor1 // the main theme color</code>, will compile to <code>@var themeColor1</code>, and <code>body {text-align: left;} // change if needed</code>, compiles to <code>body {text-align: left;}</code> in the output CSS.
+<pre>
+// Single-line comment
+/* Multi-line/block comment */
+</pre>
+
+NovaSheets implements single-line comments using double slashes (<code>//</code>) alongside CSS's block comments <code>/'' ''/</code>. Single-line comments are removed by the parser while CSS block comments remain in the output. Note that the slashes must be prefaced with a space (<code> </code>) to prevent URLs being treated as comments. For instance, <code>@var themeColor1 // the main theme color</code>, will compile to <code>@var themeColor1</code>, and <code>body {text-align: left;} /* default */ // change if needed</code>, compiles to <code>body {text-align: left;} /* default */</code> in the output CSS.
 
 = Whitespace =
 
-Newlines and redundant spaces anywhere in the document are removed by the preprocessor in the output CSS.
+Newlines and redundant spaces anywhere in the document are removed by the preprocessor in the output CSS. Example: `text-align:   center;;` -> `text-align: center;`.
 
 = Notes =
 * <a id="ver-0.1.1">[1]</a> Added in [[Changelog#011|0.1.1]].
