@@ -41,7 +41,7 @@ In the following example, a variable called <code>border</code> is declared, wit
 == Using variables ==
 
 <pre>
-$( &lt;variable name> | &lt;param1>=&lt;argument1> | [&lt;param2>=&lt;argument2>] | ... )
+$( <variable name> | <param1>=<argument1> [| <param2>=<argument2>] [| ...] )
 </pre>
 
 Variables are referenced using a dollar sign (<code>$</code>) followed by the variable name in parentheses (<code>( )</code>). For example, variable <code>test1</code> would be called by writing <code>$(test1)</code>. Variables can be used anywhere in the document, including in the front matter, and can be nested<sup>[[Syntax#ver-0.1.1|[1] ]]</sup> up to the maximum recursion count<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> (see [[Syntax#Parser constants|§&nbsp;Parser constants]] below).
@@ -58,7 +58,7 @@ NovaSheets supports manipulating numerals using raw mathematical operators.<sup>
 = Parser constants =
 
 <pre>
-@const (MAX_RECURSION|MAX_ARGUMENTS) &lt;value>
+@const (MAX_RECURSION|MAX_ARGUMENTS) <value>
 </pre>
 
 The parser contains two constants, <code>MAX_RECURSION</code> and <code>MAX_ARGUMENTS</code>, which affect how NovaSheets code is parsed. Either one of these constants can be modified by using the <code>@const</code> keyword in the front matter of the document.
