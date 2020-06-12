@@ -158,7 +158,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Result:''' Outputs the sine of <code>num</code> in radians
 
-'''Example:''' <code>$( @sin | 0.5''$(@pi) )</code> -> <code>1</code>
+'''Example:''' <code>$( @sin | 0.5*$(@pi) )</code> -> <code>1</code>
 
 '''Added:''' [[Changelog#030|0.3.0]]
 
