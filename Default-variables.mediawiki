@@ -196,7 +196,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Result:''' Performs bitwise operations on <code>contents</code>.
 
-'''Example:''' <code>$(@bitwise | 2 & 3 | 4)</code> -> 2
+'''Example:''' <code>$(@bitwise | ~2 & 3)</code> -> 1
 
 '''Added:''' [[Changelog#040|0.4.0]]
 
