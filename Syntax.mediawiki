@@ -1,31 +1,27 @@
 This page describes the basic syntax of NovaSheets.
 
-= Layout =
-
-<pre>
-<FRONT MATTER>
----
-<CONTENTS>
-</pre>
-
-There are two main sections to a NovaSheets document: the front matter and the contents, which are separated in the code by three hyphens (<code>---</code>) on its own line. The front matter is where variables are declared, while the contents is what is outputted with NovaSheets code parsed into CSS.
-
 = Variables =
 
 == Declaring variables ==
 
 <pre>
-@var <variable name> | <param1> | [<param2>] | ...
+@var <variable name> [| <param1>] [| <param2>] [| ...]
 <variable contents>
+[@endvar]
+</pre>
+or
+<pre>
+@var <variable name> [| <param1>] [| <param2>] [| ...] = <variable contents>
+[@endvar]
 </pre>
 
-NovaSheets variables are created by starting a line in the front matter with <code>@var </code>. Anything after that space will be the name of the variable. For example, <code>@var test</code> creates a new variable called "test". Variables can have any name; the only limitations are that using parentheses may not work correctly due to how NovaSheets are parsed. <code>myvar</code>, <code>my_var</code>, <code>my var</code>, and <code>my♦var!</code> are all valid variable names.
+NovaSheets variables are created by starting a line in the front matter with <code>@var </code>. Anything after that space will be the name of the variable. For example, <code>@var test</code> creates a new variable called "test". Variables can have any name; the only limitations are that using parentheses may not work correctly due to how NovaSheets are parsed. <code>myvar</code>, <code>my_var</code>, <code>my var</code>, and <code>my♦var!</code> are all valid variable names. Anything after the first pipe (`|`) will be treated as parameter names, and anything after an equals sign (`=`)<sup>[[Syntax#ver-0.4.0|0.4.0]]</sup> or newline will start the variable contents; see below.
 
 === Parameters ===
-Variables can have up to 10 parameters attached to them.<sup>[[Syntax#ver-0.2.0|[2] ]]</sup> Parameters are declared in the front matter by appending a pipe (<code>|</code>) followed by its name. For example, <code>@var border | type</code> declares a variable named <code>border</code> with an parameter named <code>type</code>. By default, there is a maximum of 10 parameters per variable; this can be changed by modifying [[Syntax#Parser constants|parser constants]].
+Variables can have up to 10 parameters attached to them.<sup>[[Syntax#ver-0.2.0|0.2.0]]</sup> Parameters are declared in the front matter by appending a pipe (<code>|</code>) followed by its name. For example, <code>@var border | type</code> declares a variable named <code>border</code> with an parameter named <code>type</code>. By default, there is a maximum of 10 parameters per variable; this can be changed by modifying [[Syntax#Parser constants|parser constants]].
 
 === Variable contents ===
-Each variable houses the lines below it as its contents, all the way up until another variable declaration. The contents of each variable can be anything at all; the content is just substituted in to the CSS content by a simple replacement.
+Each variable houses the lines below it as its contents, all the way up until either another variable declaration or the keyword `@endvar` (or `---` before [[Changelog#040|0.4.0]]). The contents of each variable can be anything at all; the content is just substituted in to the CSS content by a simple replacement.
 
 Arguments are referenced similar to variables but using square brackets instead of parentheses (<code>$[ ]</code>); for example, <code>2px $[type]</code> references declared argument <code>type</code>.
 
@@ -44,16 +40,16 @@ In the following example, a variable called <code>border</code> is declared, wit
 $( <variable name> [| <param1>=<argument1>] [| <param2>=<argument2>] [| ...] )
 </pre>
 
-Variables are referenced using a dollar sign (<code>$</code>) followed by the variable name in parentheses (<code>( )</code>). For example, variable <code>test1</code> would be called by writing <code>$(test1)</code>. Variables can be used anywhere in the document, including in the front matter, and can be nested<sup>[[Syntax#ver-0.1.1|[1] ]]</sup> up to the maximum recursion count (see [[Syntax#Parser constants|§&nbsp;Parser constants]] below).
+Variables are referenced using a dollar sign (<code>$</code>) followed by the variable name in parentheses (<code>( )</code>). For example, variable <code>test1</code> would be called by writing <code>$(test1)</code>. Variables can be used anywhere in the document, including in the front matter, and can be nested<sup>[[Syntax#ver-0.1.1|0.1.1]]</sup> up to the maximum recursion count (see [[Syntax#Parser constants|§&nbsp;Parser constants]] below).
 
-NovaSheets has many built-in variables and functions available for use;<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> see [[Default variables]] for documentation.
+NovaSheets has many built-in variables and functions available for use;<sup>[[Syntax#ver-0.3.0|0.3.0]]</sup> see [[Default variables]] for documentation.
 
 === Arguments ===
-Arguments<sup>[[Syntax#ver-0.2.0|[2] ]]</sup> are specified by appending a pipe (<code>|</code>) to the variable name and then writing the parameter name followed by an equals sign (<code>=</code>) and the argument contents. For example, if variable <code>border</code> has parameter <code>color</code> specified in the front matter, this can be set to <code>blue</code> by writing <code>$(border|color=blue)</code>, which, when using the code at the end of the above section, outputs <code>1px solid blue</code>.
+Arguments<sup>[[Syntax#ver-0.2.0|0.2.0]]</sup> are specified by appending a pipe (<code>|</code>) to the variable name and then writing the parameter name followed by an equals sign (<code>=</code>) and the argument contents. For example, if variable <code>border</code> has parameter <code>color</code> specified in the front matter, this can be set to <code>blue</code> by writing <code>$(border|color=blue)</code>, which, when using the code at the end of the above section, outputs <code>1px solid blue</code>.
 
 = Mathematical operators =
 
-NovaSheets supports manipulating numerals using raw mathematical operators.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup> These operators are exponentation (<code>^</code> or <code>**</code>), multiplication (<code>*</code>), division (<code>/</code>), addition (<code>+</code>), and subtraction (<code>-</code>). Order of operations applies in that order; parentheses (<code>( )</code>) can be used to force a change in the order of operations. Example: <code>1+(2**3-4)/5</code> -> <code>1.8</code>.
+NovaSheets supports manipulating numerals using raw mathematical operators.<sup>[[Syntax#ver-0.3.0|0.3.0]]</sup> These operators are exponentation (<code>^</code> or <code>**</code>), multiplication (<code>*</code>), division (<code>/</code>), addition (<code>+</code>), and subtraction (<code>-</code>). Order of operations applies in that order; parentheses (<code>( )</code>) can be used to force a change in the order of operations. Example: <code>1+(2**3-4)/5</code> -> <code>1.8</code>.
 
 = Parser constants =
 
@@ -62,8 +58,8 @@ NovaSheets supports manipulating numerals using raw mathematical operators.<sup>
 </pre>
 
 The parser contains two constants, <code>MAX_RECURSION</code> and <code>MAX_ARGUMENTS</code>, which affect how NovaSheets code is parsed. Either one of these constants can be modified by using the <code>@const</code> keyword in the front matter of the document.
-* <code>@const MAX_RECURSION <number></code> (integer): controls how many times variable nesting, math, etc, will be iterated over; defaults to <code>50</code>.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup>
-* <code>@const MAX_ARGUMENTS <number></code> (integer): controls the maximum number of arguments a variable can have; defaults to <code>10</code>.<sup>[[Syntax#ver-0.3.0|[3] ]]</sup>
+* <code>@const MAX_RECURSION <number></code> (integer): controls how many times variable nesting, math, etc, will be iterated over; defaults to <code>50</code>.<sup>[[Syntax#ver-0.3.0|0.3.0]]</sup>
+* <code>@const MAX_ARGUMENTS <number></code> (integer): controls the maximum number of arguments a variable can have; defaults to <code>10</code>.<sup>[[Syntax#ver-0.3.0|0.3.0]]</sup>
 
 = Comments =
 
@@ -76,9 +72,11 @@ NovaSheets implements single-line comments using double slashes (<code>//</code>
 
 = Whitespace =
 
-Newlines and redundant spaces anywhere in the document are removed by the preprocessor in the output CSS. Example: `text-align:   center;;` -> `text-align: center;`.
+Newlines and redundant spaces anywhere in the document are removed by the preprocessor in the output CSS. Example: `  
+ text-align:   center;;` -> `text-align: center;`.
 
 = Notes =
-* <a id="ver-0.1.1">[1]</a> Added in [[Changelog#011|0.1.1]].
-* <a id="ver-0.2.0">[2]</a> Added in [[Changelog#020|0.2.0]].
-* <a id="ver-0.3.0">[3]</a> Added in [[Changelog#030|0.3.0]].
+* <a id="ver-0.1.1"></a> Added in [[Changelog#011|0.1.1]].
+* <a id="ver-0.2.0"></a> Added in [[Changelog#020|0.2.0]].
+* <a id="ver-0.3.0"></a> Added in [[Changelog#030|0.3.0]].
+* <a id="ver-0.4.0"></a> Added in [[Changelog#040|0.4.0]].
