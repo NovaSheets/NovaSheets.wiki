@@ -81,6 +81,15 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Added:''' [[Changelog#030|0.3.0]]
 
+== @gradians ==
+'''Syntax:''' <code>$( @gradians | <num> )</code>
+
+'''Result:''' Converts <code>num</code> to gradians.
+
+'''Example:''' <code>$( @gradians | 10 )</code> -> 0.15707963267948966
+
+'''Added:''' [[Changelog#040|0.4.0]]
+
 == @log ==
 '''Syntax:''' <code>$( @log | <val> )</code>
 
@@ -135,6 +144,15 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Added:''' [[Changelog#034|0.3.4]]
 
+== @radians ==
+'''Syntax:''' <code>$( @radians | <num> )</code>
+
+'''Result:''' Converts <code>num</code> from degrees to radians.
+
+'''Example:''' <code>$( @radians | 90 / $(@pi) )</code> -> 0.5
+
+'''Added:''' [[Changelog#040|0.4.0]]
+
 == @root ==
 '''Syntax:''' <code>$( @root | <n> | <val> )</code>
 
@@ -173,10 +191,19 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 = Logic =
 
+== @bitwise ==
+'''Syntax:''' <code>$( @bitwise| <contents> )</code>
+
+'''Result:''' Performs bitwise operations on <code>contents</code>.
+
+'''Example:''' <code>$(@bitwise | 2 & 3 | 4)</code> -> 2
+
+'''Added:''' [[Changelog#040|0.4.0]]
+
 == @if ==
 '''Syntax:''' <code>$( @if | <test> | <iftrue> | <iffalse>)</code>
 
-'''Result:''' Outputs the either content of <code>iftrue</code> if <code>test</code> resolves to boolean "true" or <code>iffalse</code> if it resolves to false. Allowed values for <code>test</code> are <code>false</code>, <code>null</code>,<ref name="v0.3.1">Added in 0.3.1.</ref> <code>undefined</code>, <code>NaN</code>, or an empty string for "false"; everything else resolves to "true". Allowed operators for <code>test</code> include <code>==</code>, <code><</code>, and <code>></code>
+'''Result:''' Outputs the either content of <code>iftrue</code> if <code>test</code> resolves to boolean "true" or <code>iffalse</code> if it resolves to false. Allowed values for <code>test</code> are <code>false</code>, <code>null</code>,<ref name="v0.3.1">Added in 0.3.1.</ref> <code>undefined</code>, <code>NaN</code>, or an empty string for "false"; everything else resolves to "true". Allowed operators for <code>test</code> include <code>==</code>, <code>!=</code>, <code><</code>, <code>></code>, <code>!</code>, <code>or</code>, <code>nor</code>, <code>and</code>, <code>nand</code>, <code>xor</code>, <code>xnor</code>.<ref name="v0.4.0">Added in 0.4.0.</ref>
 
 '''Added:''' [[Changelog#030|0.3.0]]
 
