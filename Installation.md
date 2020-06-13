@@ -23,8 +23,9 @@ Alternatively, you can choose to import the main live source code directly, but 
 ## Browser support
 NovaSheets is supported in all major browsers, including Chrome, Edge (Chromium), Firefox, Opera, and Safari. NovaSheets does not work in Internet Explorer, as it is written using the following features from [ECMAScript 6 (2015)](https://www.w3schools.com/js/js_es6.asp):
 
-- Arrow functions (`=>`).
-- `let` and `const` declarations.
-- Rest operator (`...`).
+- Arrow functions (`=>`)
+- `let` and `const` declarations
+- Rest operator (`...`)
+- Optional chaining operator (`?.`)
 
 Please create a [new issue](https://github.com/Nixinova/NovaSheets/issues/new) if you have a suggestion on ways to support older browsers.
