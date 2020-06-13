@@ -15,8 +15,8 @@ There are two main sections to a NovaSheets document: the front matter and the c
 == Declaring variables ==
 
 <pre>
-@var &lt;variable name> | &lt;param1> | [&lt;param2>] | ...
-&lt;variable contents>
+@var <variable name> | <param1> | [<param2>] | ...
+<variable contents>
 </pre>
 
 NovaSheets variables are created by starting a line in the front matter with <code>@var </code>. Anything after that space will be the name of the variable. For example, <code>@var test</code> creates a new variable called "test". Variables can have any name; the only limitations are that using parentheses may not work correctly due to how NovaSheets are parsed. <code>myvar</code>, <code>my_var</code>, <code>my var</code>, and <code>my♦var!</code> are all valid variable names.
