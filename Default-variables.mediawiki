@@ -38,6 +38,15 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Added:''' [[Changelog#030|0.3.0]]
 
+== @degrees ==
+'''Syntax:''' <code>$( @gradians | <num>(rad|grad) )</code>
+
+'''Result:''' Converts <code>num</code> from either radians or gradians to degrees.
+
+'''Example:''' <code>$( @degrees | 100grad )</code> -> 90
+
+'''Added:''' [[Changelog#041|0.4.1]]
+
 == @e ==
 '''Syntax:''' <code>$( @e )</code>
 
@@ -82,13 +91,13 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 == @gradians ==
-'''Syntax:''' <code>$( @gradians | <num> )</code>
+'''Syntax:''' <code>$( @gradians | <num>(deg|rad) )</code>
 
-'''Result:''' Converts <code>num</code> to gradians.
+'''Result:''' Converts <code>num</code> from either degrees or radians to gradians.
 
-'''Example:''' <code>$( @gradians | 10 )</code> -> 0.15707963267948966
+'''Example:''' <code>$( @gradians | 90deg )</code> -> 100
 
-'''Added:''' [[Changelog#040|0.4.0]]
+'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]
 
 == @log ==
 '''Syntax:''' <code>$( @log | <val> )</code>
@@ -145,13 +154,13 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#034|0.3.4]]
 
 == @radians ==
-'''Syntax:''' <code>$( @radians | <num> )</code>
+'''Syntax:''' <code>$( @radians | <num>(deg|grad) )</code>
 
-'''Result:''' Converts <code>num</code> from degrees to radians.
+'''Result:''' Converts <code>num</code> from either degrees or gradians to radians.
 
 '''Example:''' <code>$( @radians | 90 / $(@pi) )</code> -> 0.5
 
-'''Added:''' [[Changelog#040|0.4.0]]
+'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]
 
 == @root ==
 '''Syntax:''' <code>$( @root | <n> | <val> )</code>
