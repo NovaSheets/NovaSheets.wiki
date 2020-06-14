@@ -1,10 +1,10 @@
 # NovaSheets
 
-A simple to use, lightweight CSS preprocessor.
+A lightweight CSS preprocessor that is simple but powerful.
 
 ## Why NovaSheets?
 
-Unlike other CSS prepocessors which compile stylesheets when the site is built, NovaSheets is purely JavaScript and stylesheets are converted in the browser. NovaSheets has very simple syntax that is easy to pick up and use as it builds largely off of CSS itself. NovaSheets parses in plain text which means you do not have to worry about type conversions or escaping.
+Unlike other CSS prepocessors which compile stylesheets when the site is built, NovaSheets is purely JavaScript and stylesheets are converted in the browser. NovaSheets has very simple, versatile syntax that is easy to pick up and use, as it builds largely off of CSS itself, with the addition of custom variables and functions. NovaSheets parses in plain text which means you do not have to worry about type conversions or escaping, giving you complete power over your stylesheets.
 
 ## Installation
 *Main page: [Installation](Installation)*
@@ -18,14 +18,16 @@ External stylesheets are imported similarly to regular CSS stylesheets but with 
 
 Internal stylesheets are declared by setting the `type` attribute of any tag to `novasheet` or `novasheets`:
 ```html
-<template type="novasheet">
+<script type="novasheet">
 /* ... */
-</template>
+</script>
 ```
 
-For a demonstration of NovaSheets in a live context, see [this demo page](https://nixinova.github.io/NovaSheets/test/).
+For an example of NovaSheets in a live context, see [this demo page](https://nixinova.github.io/NovaSheets/test/).
 
 ## Syntax
 *Main page: [Syntax](Syntax)*
 
-NovaSheets [variables](Syntax#Variables) are created by starting a line in the front matter (content above `---`) with `@var ` followed by the variable name (for example, `@var <variable name>`), with the variable contents found on the lines beneath. Variables are subtituted using the format `$(variable name | <param1> = <argument1> | <param2> = <argument2> | ...)` (leading and trailing spaces are optional). A variety of [build-in variables and functions](Default-variables) are available, many of with are mathematical functions.
+NovaSheets [variables](Syntax#Variables) are created by starting a line with `@var ` followed by the variable name (for example, `@var <variable name>`), with the variable contents found on the lines beneath, all the way until either another `@var` declaration, a `@const` declaration, or the `@endvar` keyword.
+Variables are subtituted using the format `$(variable name | <param1> = <argument1> | <param2> = <argument2> | ...)` (leading and trailing spaces are optional).
+A variety of [build-in variables and functions](Default-variables) are available, many of with are mathematical functions.
