@@ -27,13 +27,6 @@ Arguments are referenced similar to variables but using square brackets instead 
 
 Valid contents of a variable include <code>text-align: left</code>, <code>$(previous-variable) center</code>, <code>$[width] $[height]</code>, and <code>rgb(128, 64, 255)</code>.
 
-=== Example ===
-In the following example, a variable called <code>border</code> is declared, with its first parameter called <code>color</code>, and its contents being <code>1px solid</code> followed by whatever the <code>color</code> parameter is set to (see the section below):
-<pre>
-@var border | color
-    1px solid $[color]
-</pre>
-
 == Using variables ==
 
 <pre>
@@ -46,6 +39,18 @@ NovaSheets has many built-in variables and functions available for use;<sup>[0.3
 
 === Arguments ===
 Arguments<sup>[0.2.0+]</sup> are specified by appending a pipe (<code>|</code>) to the variable name and then writing the parameter name followed by an equals sign (<code>=</code>) and the argument contents. For example, if variable <code>border</code> has parameter <code>color</code> specified in the front matter, this can be set to <code>blue</code> by writing <code>$(border|color=blue)</code>, which, when using the code at the end of the above section, outputs <code>1px solid blue</code>.
+
+== Example ==
+In the following example, a variable called <code>border</code> is declared, with its first parameter called <code>color</code>, and its contents being <code>1px solid</code> followed by whatever the <code>color</code> parameter is set to. After the variable is declared, it is substituted inside a <code>div</code> style declaration with its <code>color</code> parameter set to <code>blue</code>.
+
+<pre>
+@var border | color
+    1px solid $[color]
+@endvar
+div {border: $(border | color = blue );}
+</pre>
+
+The above code outputs div {border: 1px solid blue;}
 
 = Mathematical operators =
 
