@@ -1,6 +1,6 @@
 # Changelog for NovaSheets
 
-## Upcoming
+## 0.4.2
 - Added support for anonymous variable arguments.
 - Changed math parsing to allow a space between the last number and its unit to improve readability.
 - Fixed inline comments breaking variable declarations.
