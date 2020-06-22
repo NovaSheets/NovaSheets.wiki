@@ -9,7 +9,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @abs | -2 )</code> -> <code>2</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @acos ==
 '''Syntax:''' <code>$( @acos | <num> )</code>
@@ -18,7 +18,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @acos | 0 )</code> -> <code>1.5707963267948966</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @asin ==
 '''Syntax:''' <code>$( @asin | <num> )</code>
@@ -27,7 +27,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @asin | 0.5 )</code> -> <code>0.5235987755982989</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @atan ==
 '''Syntax:''' <code>$( @atan | <num> )</code>
@@ -36,7 +36,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @atan | 10 )</code> -> <code>1.4711276743037347</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @degrees ==
 '''Syntax:''' <code>$( @gradians | <num>[rad|grad] )</code>
@@ -45,7 +45,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @degrees | 100grad )</code> -> 90
 
-'''Added:''' [[Changelog#041|0.4.1]]; defaults to radians from [[Changelog#044|0.4.4]]
+'''Changes:''' Added [[Changelog#041|0.4.1]]; defaults to radians from [[Changelog#044|0.4.4]]
 
 == @e ==
 '''Syntax:''' <code>$( @e )</code>
@@ -54,7 +54,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @e )</code> -> <code>2.718281828459045</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @ceil ==
 '''Syntax:''' <code>$( @ceil | <num> )</code>
@@ -63,14 +63,14 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @ceil | 4.2 )</code> -> <code>5</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @clamp ==
 '''Syntax:''' <code>$( @clamp | <val> | <min> | <max>)</code>
 
 '''Result:''' Outputs <code>val</code> only if it is between <code>min</code> and <code>max</code>, otherwise outputs either <code>min</code> or <code>max</code>, whichever is closer to <code>val</code>.<code>$( @clamp | 1.4 | 2 | 5 )</code> -> <code>2</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @cos ==
 '''Syntax:''' <code>$( @cos | <num> )</code>
@@ -79,7 +79,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @cos | 0 )</code> -> <code>1</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @floor ==
 '''Syntax:''' <code>$( @floor | <num> )</code>
@@ -88,7 +88,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @floor | 3.8 )</code> -> <code>3</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @gradians ==
 '''Syntax:''' <code>$( @gradians | <num>[deg|rad] )</code>
@@ -97,7 +97,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @gradians | 90deg )</code> -> 100
 
-'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]; defaults to degrees from [[Changelog#044|0.4.4]]
+'''Changes:''' Added [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]; defaults to degrees from [[Changelog#044|0.4.4]]
 
 == @log ==
 '''Syntax:''' <code>$( @log | <val> )</code>
@@ -106,7 +106,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @log | 100 )</code> -> <code>2</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @max ==
 '''Syntax:''' <code>$( @max | <a> | <b> | ...)</code>
@@ -115,7 +115,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @max | 2 | 7 | 5 )</code> -> <code>7</code>;
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @min ==
 '''Syntax:''' <code>$( @min | <a> | <b> | ...)</code>
@@ -124,7 +124,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @min | 1 | 2 | 3 )</code> -> <code>1</code>;
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @mod ==
 '''Syntax:''' <code>$( @mod | <a> | <b> )</code>
@@ -133,7 +133,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @mod | 10 | 6 )</code> -> <code>4</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @pi ==
 '''Syntax:''' <code>$( @pi )</code>
@@ -142,7 +142,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @pi )</code> -> <code>3.141592653589793</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @percent ==
 '''Syntax:''' <code>$( @percent | <num> )</code>
@@ -151,7 +151,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @percent | 0.5 )</code> -> <code>50%</code>
 
-'''Added:''' [[Changelog#034|0.3.4]]
+'''Changes:''' Added [[Changelog#034|0.3.4]]
 
 == @radians ==
 '''Syntax:''' <code>$( @radians | <num>[deg|grad] )</code>
@@ -160,7 +160,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @radians | 90 / $(@pi) )</code> -> 0.5
 
-'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]; defaults to degrees from [[Changelog#044|0.4.4]]
+'''Changes:''' Added [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]; defaults to degrees from [[Changelog#044|0.4.4]]
 
 == @root ==
 '''Syntax:''' <code>$( @root | <n> | <val> )</code>
@@ -169,7 +169,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @root | 3 | 27 )</code> -> <code>3</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @round ==
 '''Syntax:''' <code>$( @round | <val> | <num> )</code>
@@ -178,7 +178,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @round | $(@pi) | 5 )</code> -> <code>3.14159</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @sin ==
 '''Syntax:''' <code>$( @sin | <num> )</code>
@@ -187,7 +187,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @sin | 0.5*$(@pi) )</code> -> <code>1</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @tan ==
 '''Syntax:''' <code>$( @tan | <num> )</code>
@@ -196,25 +196,34 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @tan | 12 )</code> -> <code>-0.6358599286615808</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 = Logic =
 
 == @bitwise ==
-'''Syntax:''' <code>$( @bitwise| <contents> )</code>
+'''Syntax:''' <code>$( @bitwise | <contents> )</code>
 
 '''Result:''' Performs bitwise operations on <code>contents</code>.
 
 '''Example:''' <code>$(@bitwise | ~2 & 3)</code> -> 1
 
-'''Added:''' [[Changelog#040|0.4.0]]
+'''Changes:''' Added [[Changelog#040|0.4.0]]
+
+== @boolean ==
+'''Syntax:''' <code>$( @boolean | <contents> )</code>
+
+'''Result:''' Performs bitwise operations on <code>contents</code>.
+
+'''Example:''' <code>$(@boolean | true && false )</code> -> false
+
+'''Changes:''' Added [[Changelog#040|0.4.0]]
 
 == @if ==
 '''Syntax:''' <code>$( @if | <test> | <iftrue> | <iffalse>)</code>
 
 '''Result:''' Outputs the either content of <code>iftrue</code> if <code>test</code> resolves to boolean "true" or <code>iffalse</code> if it resolves to false. Allowed values for <code>test</code> are <code>false</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, or an empty string for "false"; everything else resolves to "true". Allowed operators for <code>test</code> include <code>==</code>, <code>!=</code>, <code><</code>, <code>></code>, <code>!</code>, <code>or</code>, <code>nor</code>, <code>and</code>, <code>nand</code>, <code>xor</code>, <code>xnor</code>.
 
-'''Added:''' [[Changelog#030|0.3.0]]; <code>null</code> added in [[Changelog#031|0.3.1]]; more operators added [[Changelog#040|0.4.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]; <code>null</code> added in [[Changelog#031|0.3.1]]; more operators added [[Changelog#040|0.4.0]]
 
 = Text =
 
@@ -225,7 +234,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @encode | <text>=true )</code> -> <code>%3Ctext%3E%3Dtrue</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @length ==
 '''Syntax:''' <code>$( @length | <string> )</code>
@@ -234,7 +243,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @length | 123456 )</code> -> <code>6</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @replace ==
 '''Syntax:''' <code>$( @replace | <string> | <find> | <replace> )</code>
@@ -243,7 +252,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @replace | <t>3xt | 3 | <e> )</code> -> <code>text</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 = Color =
 
@@ -252,7 +261,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Result:''' Outputs a CSS color depending on the value of <code>type</code> (see subsections below)
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 === hash ===
 '''Syntax:''' <code>$( @color | hash | <r> | <g> | <b> | [<a>] )</code>
@@ -261,7 +270,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @color | hash | 255 | 64 | 128)</code> -> <code>#ff4080</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 === rgb ===
 '''Syntax:''' <code>$( @color | rgb | <r> | <g> | <b> )</code> or <code>$( @color | rgb | <hash> )</code>
@@ -270,7 +279,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @color | rgb | #f71a8e )</code> -> <code>rgb(247, 26, 142)</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]; hash creation added [[Changelog#044|0.4.4]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]; hash creation added [[Changelog#044|0.4.4]]
 
 === rgba ===
 '''Syntax:''' <code>$( @color | rgba | <r> | <g> | <b> | <a>)</code> or <code>$( @color | rgba | <hash> )</code>
@@ -279,21 +288,21 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 '''Example:''' <code>$( @color | rgba | 0xff | 0 | 128 | 80 )</code> -> <code>rgba(255, 0, 128, 80)</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]; hash creation added [[Changelog#044|0.4.4]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]; hash creation added [[Changelog#044|0.4.4]]
 
 === hsl ===
 '''Syntax:''' <code>$( @color | hsl | <h> | <s> | <l>)</code>
 
 '''Result:''' Outputs CSS color function <code>hsl(<h>, <s>, <l>)</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 === hsla ===
 '''Syntax:''' <code>$( @color | <hsla> | <h> | <s> | <l> | <a>)</code>
 
 '''Result:''' Outputs CSS color function <code>hsla(<h>,<s>,<l>,<a>)</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @colorpart ==
 '''Syntax:''' <code>$( @colorpart | <part> | <color> )</code>
@@ -301,4 +310,4 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Result:''' Outputs CSS color segment <code>part</code> from outputted color function <code>color</code><br>
 Accepted values for <code>part</code>: <code>red</code>, <code>green</code>, <code>blue</code>, or <code>alpha</code> for hex or RGB(A) colors; <code>hue</code> (<code>h</code>), <code>saturation</code>, <code>lightness</code>, or <code>alpha</code> from HSL(A) colors; all are case insensitive and allow truncated forms (e.g., <code>r</code> or <code>rd</code> for "red").
 
-'''Added:''' [[Changelog#030|0.3.0]]; more truncated variants and case insensitivity added in [[Changelog#044|0.4.4]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]; more truncated variants and case insensitivity added in [[Changelog#044|0.4.4]]
