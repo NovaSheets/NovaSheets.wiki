@@ -39,13 +39,13 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 == @degrees ==
-'''Syntax:''' <code>$( @gradians | <num>(rad|grad) )</code>
+'''Syntax:''' <code>$( @gradians | <num>[rad|grad] )</code>
 
-'''Result:''' Converts <code>num</code> from either radians or gradians to degrees.
+'''Result:''' Converts <code>num</code> from either radians (default) or gradians to degrees.
 
 '''Example:''' <code>$( @degrees | 100grad )</code> -> 90
 
-'''Added:''' [[Changelog#041|0.4.1]]
+'''Added:''' [[Changelog#041|0.4.1]]; defaults to radians from [[Changelog#044|0.4.4]]
 
 == @e ==
 '''Syntax:''' <code>$( @e )</code>
@@ -91,13 +91,13 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 == @gradians ==
-'''Syntax:''' <code>$( @gradians | <num>(deg|rad) )</code>
+'''Syntax:''' <code>$( @gradians | <num>[deg|rad] )</code>
 
-'''Result:''' Converts <code>num</code> from either degrees or radians to gradians.
+'''Result:''' Converts <code>num</code> from either degrees (default) or radians to gradians.
 
 '''Example:''' <code>$( @gradians | 90deg )</code> -> 100
 
-'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]
+'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]; defaults to degrees from [[Changelog#044|0.4.4]]
 
 == @log ==
 '''Syntax:''' <code>$( @log | <val> )</code>
@@ -109,7 +109,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 == @max ==
-'''Syntax:''' <code>$( @max | <num> | <b> | ...)</code>
+'''Syntax:''' <code>$( @max | <a> | <b> | ...)</code>
 
 '''Result:''' Outputs the maximum value of its arguments
 
@@ -118,7 +118,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 == @min ==
-'''Syntax:''' <code>$( @min | <num> | <b> | ...)</code>
+'''Syntax:''' <code>$( @min | <a> | <b> | ...)</code>
 
 '''Result:''' Outputs the minimum value of its arguments
 
@@ -127,9 +127,9 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 == @mod ==
-'''Syntax:''' <code>$( @mod | <num> | <b> )</code>
+'''Syntax:''' <code>$( @mod | <a> | <b> )</code>
 
-'''Result:''' Outputs <code>num</code> modulo <code>b</code>
+'''Result:''' Outputs <code>a</code> modulo (remainder after division by) <code>b</code>
 
 '''Example:''' <code>$( @mod | 10 | 6 )</code> -> <code>4</code>
 
@@ -154,13 +154,13 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#034|0.3.4]]
 
 == @radians ==
-'''Syntax:''' <code>$( @radians | <num>(deg|grad) )</code>
+'''Syntax:''' <code>$( @radians | <num>[deg|grad] )</code>
 
-'''Result:''' Converts <code>num</code> from either degrees or gradians to radians.
+'''Result:''' Converts <code>num</code> from either degrees (default) or gradians to radians.
 
 '''Example:''' <code>$( @radians | 90 / $(@pi) )</code> -> 0.5
 
-'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]
+'''Added:''' [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]; defaults to degrees from [[Changelog#044|0.4.4]]
 
 == @root ==
 '''Syntax:''' <code>$( @root | <n> | <val> )</code>
@@ -255,30 +255,36 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 === hash ===
-'''Syntax:''' <code>$( @color | hash | <val> )</code>
+'''Syntax:''' <code>$( @color | hash | <r> | <g> | <b> | [<a>] )</code>
 
-'''Result:''' Converts <code>val</code> into a hash (hexidecimal) color
+'''Result:''' Converts its arguments into a hash (hexidecimal) color
+
+'''Example:''' <code>$( @color | hash | 255 | 64 | 128)</code> -> <code>#ff4080</code>
 
 '''Added:''' [[Changelog#030|0.3.0]]
 
 === rgb ===
-'''Syntax:''' <code>$( @color | rgb | <r> | <g> | <b> )</code>
+'''Syntax:''' <code>$( @color | rgb | <r> | <g> | <b> )</code> or <code>$( @color | rgb | <hash> )</code>
 
-'''Result:''' Outputs CSS color function <code>rgb(<r>,<g>,<b>)</code>
+'''Result:''' Outputs CSS color function <code>rgb(<r>, <g>, <b>)</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Example:''' <code>$( @color | rgb | #f71a8e )</code> -> <code>rgb(247, 26, 142)</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]; hash creation added [[Changelog#044|0.4.4]]
 
 === rgba ===
-'''Syntax:''' <code>$( @color | rgba | <r> | <g> | <b> | <a>)</code>
+'''Syntax:''' <code>$( @color | rgba | <r> | <g> | <b> | <a>)</code> or <code>$( @color | rgba | <hash> )</code>
 
-'''Result:''' Outputs CSS color function <code>rgba(<r>,<g>,<b>,<a>)</code>
+'''Result:''' Outputs CSS color function <code>rgba(<r>, <g>, <b>, <a>)</code>
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Example:''' <code>$( @color | rgba | 0xff | 0 | 128 | 80 )</code> -> <code>rgba(255, 0, 128, 80)</code>
+
+'''Added:''' [[Changelog#030|0.3.0]]; hash creation added [[Changelog#044|0.4.4]]
 
 === hsl ===
 '''Syntax:''' <code>$( @color | hsl | <h> | <s> | <l>)</code>
 
-'''Result:''' Outputs CSS color function <code>hsl(<h>,<s>,<l>)</code>
+'''Result:''' Outputs CSS color function <code>hsl(<h>, <s>, <l>)</code>
 
 '''Added:''' [[Changelog#030|0.3.0]]
 
@@ -293,9 +299,9 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Syntax:''' <code>$( @colorpart | <part> | <color> )</code>
 
 '''Result:''' Outputs CSS color segment <code>part</code> from outputted color function <code>color</code><br>
-Accepted values for <code>part</code>: <code>red</code> (<code>r</code>), <code>green</code> (<code>g</code>), <code>blue</code> (<code>b</code>), or <code>alpha</code> (<code>num</code>) for hex or RGB(A) colors; <code>hue</code> (<code>h</code>), <code>saturation</code> (<code>s</code>), <code>lightness</code> (<code>l</code>), or <code>alpha</code> (<code>num</code>) from HSL(A) colors.
+Accepted values for <code>part</code>: <code>red</code>, <code>green</code>, <code>blue</code>, or <code>alpha</code> for hex or RGB(A) colors; <code>hue</code> (<code>h</code>), <code>saturation</code>, <code>lightness</code>, or <code>alpha</code> from HSL(A) colors; all are case insensitive and allow truncated forms (e.g., <code>r</code> or <code>rd</code> for "red").
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Added:''' [[Changelog#030|0.3.0]]; more truncated variants and case insensitivity added in [[Changelog#044|0.4.4]]
 
 = Notes =
 <references/>
