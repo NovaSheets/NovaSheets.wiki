@@ -212,9 +212,9 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 == @if ==
 '''Syntax:''' <code>$( @if | <test> | <iftrue> | <iffalse>)</code>
 
-'''Result:''' Outputs the either content of <code>iftrue</code> if <code>test</code> resolves to boolean "true" or <code>iffalse</code> if it resolves to false. Allowed values for <code>test</code> are <code>false</code>, <code>null</code>,<ref name="v0.3.1">Added in 0.3.1.</ref> <code>undefined</code>, <code>NaN</code>, or an empty string for "false"; everything else resolves to "true". Allowed operators for <code>test</code> include <code>==</code>, <code>!=</code>, <code><</code>, <code>></code>, <code>!</code>, <code>or</code>, <code>nor</code>, <code>and</code>, <code>nand</code>, <code>xor</code>, <code>xnor</code>.<ref name="v0.4.0">Added in 0.4.0.</ref>
+'''Result:''' Outputs the either content of <code>iftrue</code> if <code>test</code> resolves to boolean "true" or <code>iffalse</code> if it resolves to false. Allowed values for <code>test</code> are <code>false</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, or an empty string for "false"; everything else resolves to "true". Allowed operators for <code>test</code> include <code>==</code>, <code>!=</code>, <code><</code>, <code>></code>, <code>!</code>, <code>or</code>, <code>nor</code>, <code>and</code>, <code>nand</code>, <code>xor</code>, <code>xnor</code>.
 
-'''Added:''' [[Changelog#030|0.3.0]]
+'''Added:''' [[Changelog#030|0.3.0]]; <code>null</code> added in [[Changelog#031|0.3.1]]; more operators added [[Changelog#040|0.4.0]]
 
 = Text =
 
@@ -302,6 +302,3 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 Accepted values for <code>part</code>: <code>red</code>, <code>green</code>, <code>blue</code>, or <code>alpha</code> for hex or RGB(A) colors; <code>hue</code> (<code>h</code>), <code>saturation</code>, <code>lightness</code>, or <code>alpha</code> from HSL(A) colors; all are case insensitive and allow truncated forms (e.g., <code>r</code> or <code>rd</code> for "red").
 
 '''Added:''' [[Changelog#030|0.3.0]]; more truncated variants and case insensitivity added in [[Changelog#044|0.4.4]]
-
-= Notes =
-<references/>
