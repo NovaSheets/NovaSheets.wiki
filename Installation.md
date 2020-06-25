@@ -2,7 +2,7 @@
 NovaSheets is installed simply by embedding a JavaScript file into your HTML. This file can be downloaded and hosted locally by you (see [§&nbsp;Downloading](#downloading)) or you can link to the GitHub Pages file directly (see [§&nbsp;Importing](#importing)). That's it!
 
 ## Downloading
-See the [releases](https://github.com/Nixinova/NovaSheets/releases) page of this repository to choose a version to download. Once you have done this you can download one of the files given and add to your project or embed NovaSheets into your project directly using the code provided.
+See the [releases](https://github.com/Nixinova/NovaSheets/releases) page of this repository to choose a version to download. Once you have done this you can download one of the files given and add to your project or embed NovaSheets into your project directly using the code provided. For a list of the changes in each version, see either the releases tab or the [Changelog](Changelog) page.
 
 ## Importing
 The latest version is **0.4.6** and can be imported using the code below:
@@ -16,7 +16,7 @@ While the minified version above is recommended for general use, you can also ch
 ```
 
 Alternatively, you can choose to import the main live source code directly, but be warned that it is continually updated and may contain incomplete or buggy features, so use it at your own risk:
-```
+```html
 <script src="https://nixinova.github.io/NovaSheets/src/novasheets.js"></script>
 ```
 
