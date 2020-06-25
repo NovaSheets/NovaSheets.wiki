@@ -1,5 +1,21 @@
 # Changelog for NovaSheets
 
+## 0.4.6
+- Changed parsing of numbers to always convert from base 2, 8, and 16 to base 10.
+- Fixed built-in function `replace` not replacing all instances of the specified string.
+- Fixed `e` characters in hexidecimal values being parsed as order-of-magnitude exponentation.
+- Fixed newlines and spaced units being truncated completely in the output CSS.
+- Fixed pseudo-classes being malformed in the output CSS.
+
+## 0.4.5
+- Changed built-in function `color` to default missing hex values to `0` and allow more flexibility in its arguments.
+- Changed built-in function `colorpart` allowing `hex`/`hexadecimal` as aliases for `hash`.
+- Fixed built-in function `bitwise` outputting its name as well as its parsed content.
+- Fixed built-in function `color` not allowing percentages and not parsing its arguments properly.
+- Fixed built-in function `colorpart` not parsing parts properly, not allowing `rgb`/`rgba` CSS functions when using type `hash`/`#`, and not outputting the raw hash value if passed with type `hash`/`#`.
+- Fixed built-in function `round` outputting `NaN` when the "decimal places" argument is missing.
+- Fixed floating-point math outputting strings of zeroes or nines.
+
 ## 0.4.4
 - Changed variable declarations using the existing `=` notation to be strictly single-line declarations.
 - Changed unit parsing to be more intuitive, allowing more units in any permutation (`1/2em`, `1em/2`, `1em/2em`, etc).
@@ -41,7 +57,7 @@
 - Added support for declaring variables anywhere in the document.
 - Added support for placing variable content on the same line as the variable declaration by seperating the two with "`=`".
 - Added the `@endvar` keyword for declaring the end of the contents of a variable.
-- Added built-in functions `radians`/`gradians` and `bitwise` for converting from degrees and performing bitwise operations, respectively.
+- Added built-in functions `radians`/`gradians` and `bitwise`/`boolean` for converting from degrees and performing bitwise/logical operations, respectively.
 - Added support for operators `not`/`!`/`~`, `and`/`&&`/`&`, `or`/`||`/`|`, `nand`, `nor`, `xor`, and `xnor` in the first argument of built-in funcion `if`.
 - Removed the `---` separator keyword as it is superceded by `@endvar`.
 - Removed the `deg` and `grad` keywords as they interfere with raw CSS.
