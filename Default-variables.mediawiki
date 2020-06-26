@@ -102,7 +102,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 == @log ==
 '''Syntax:''' <code>$( @log | <base> | <val> )</code>
 
-'''Result:''' Outputs the logarithm (base <base>) of <code>val</code>
+'''Result:''' Outputs the logarithm (base <code><base></code>) of <code>val</code>
 
 '''Example:''' <code>$( @log | 100 )</code> -> <code>2</code>
 
@@ -172,9 +172,9 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Changes:''' Added [[Changelog#030|0.3.0]]
 
 == @round ==
-'''Syntax:''' <code>$( @round | <val> | <num> )</code>
+'''Syntax:''' <code>$( @round | <val> | <dp> )</code>
 
-'''Result:''' Rounds <code>val</code> to <code>num</code> decimal places
+'''Result:''' Rounds <code>val</code> to <code>dp</code> decimal places
 
 '''Example:''' <code>$( @round | $(@pi) | 5 )</code> -> <code>3.14159</code>
 
