@@ -100,13 +100,13 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Changes:''' Added [[Changelog#040|0.4.0]]; <code>(deg|rad)</code> syntax added [[Changelog#041|0.4.1]]; defaults to degrees from [[Changelog#044|0.4.4]]
 
 == @log ==
-'''Syntax:''' <code>$( @log | <val> )</code>
+'''Syntax:''' <code>$( @log | <base> | <val> )</code>
 
-'''Result:''' Outputs the logarithm (base 10) of <code>val</code>
+'''Result:''' Outputs the logarithm (base <base>) of <code>val</code>
 
 '''Example:''' <code>$( @log | 100 )</code> -> <code>2</code>
 
-'''Changes:''' Added [[Changelog#030|0.3.0]]
+'''Changes:''' Added [[Changelog#030|0.3.0]]; <code>base</code> argument added [[Changelog#044|0.4.4]]
 
 == @max ==
 '''Syntax:''' <code>$( @max | <a> | <b> | ...)</code>
