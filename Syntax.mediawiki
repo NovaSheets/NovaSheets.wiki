@@ -63,7 +63,9 @@ NovaSheets supports manipulating numerals using raw mathematical operators.<sup>
 
 The parser contains two constants, <code>MAX_RECURSION</code> and <code>MAX_ARGUMENTS</code>, which affect how NovaSheets code is parsed. Either one of these constants can be modified by using the <code>@const</code> keyword in the front matter of the document.
 * <code>@const MAX_RECURSION <integer></code>:<sup>[0.3.0+]</sup> controls how many times variable nesting, math, etc, will be iterated over; defaults to <code>50</code>.
+* <code>@const MAX_MATH_RECURSION <integer></code>:<sup>[0.4.7+]</sup> controls how many times math operations will be iterated over; defaults to <code>5</code>.
 * <code>@const MAX_ARGUMENTS <integer></code>:<sup>[0.3.0+]</sup> controls the maximum number of arguments a variable can have; defaults to <code>10</code>.
+* <code>@const KEEP_NAN <boolean></code>:<sup>[0.4.7+]</sup> controls whether or not `NaN` should be outputted when parsing invalid numbers instead of an empty string; defaults to <code>false</code>.
 
 = Comments =
 
