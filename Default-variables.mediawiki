@@ -307,7 +307,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 === ''custom'' ===
 '''Syntax:''' <code>$( @color | <type> | <x> | <y> | <z> | [<a>] )</code>
 
-'''Result:''' Outputs CSS level-4 color function <code><type>(<x> <y> <l>)</code> or <code><type>(<x> <y> <l> / <a>)</code>
+'''Result:''' Outputs CSS level-4 color function <code><type>(<x> <y> <z>)</code> or <code><type>(<x> <y> <z> / <a>)</code>
 
 '''History:''' Added [[Changelog#04.7|0.4.7]]
 
@@ -315,6 +315,6 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Syntax:''' <code>$( @colorpart | <part> | <color> )</code>
 
 '''Result:''' Outputs CSS color segment <code>part</code> from outputted color function <code>color</code><br>
-Accepted values for <code>part</code>: <code>red</code>, <code>green</code>, <code>blue</code>, or <code>alpha</code> for hex or RGB(A) colors; <code>hue</code> (<code>h</code>), <code>saturation</code>, <code>lightness</code>, or <code>alpha</code> from HSL(A) colors; all are case insensitive and allow truncated forms (e.g., <code>r</code> or <code>rd</code> for "red").
+Accepted values for <code>part</code>: <code>red</code>, <code>green</code>, <code>blue</code>, or <code>alpha</code> for hex or RGB(A) colors; <code>hue</code>, <code>saturation</code>, <code>lightness</code>, or <code>alpha</code> from HSL(A) colors; all are case insensitive and allow truncated forms (e.g., <code>r</code> or <code>rd</code> for "red").
 
 '''History:''' Added [[Changelog#030|0.3.0]]; more truncated variants and case insensitivity added in [[Changelog#044|0.4.4]]
