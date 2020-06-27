@@ -30,5 +30,5 @@ For an example of NovaSheets in a live context, see [this demo page](https://nix
 ## Syntax
 *Main page: [Syntax](Syntax)*
 
-NovaSheets [variables](Syntax#Variables) are created by starting a line with `@var ` followed by the variable name, with the variable contents found on the lines beneath, all the way until either another `@var` declaration, a `@const` declaration, or the `@endvar` keyword. Variable contents can also be placed on the same line as its declaration, with the two separated by an equals sign (`=`). For example, `@var theme color = #f45a1e` declares a variable called "theme color" with a value of "#f45a1e".
-Variables are subtituted using the format `$(variable name | <param1> = <argument1> | <param2> = <argument2> | ...)` (leading and trailing spaces are optional). A variety of [build-in variables and functions](Default-variables) are available for you to use.
+NovaSheets [variables](Syntax#Variables) are created by starting a line with `@var ` followed by the variable name, with the variable contents found either on the lines beneath the variable declaration or on the right side of an equals sign. For example, `@var theme color = #f45a1e` declares a variable called "theme color" with a value of "#f45a1e".
+Variables are substituted using the format `$(variable name | <param1> = <argument1> | <param2> = <argument2> | ...)` (leading and trailing spaces are optional). A variety of [build-in variables and functions](Default-variables) are available for you to use.
