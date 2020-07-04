@@ -39,7 +39,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''History:''' Added [[Changelog#030|0.3.0]]
 
 == @degrees ==
-'''Syntax:''' <code>$( @gradians | <num>[rad|grad] )</code>
+'''Syntax:''' <code>$( @degrees | <num>[rad|grad] )</code>
 
 '''Result:''' Converts <code>num</code> from either radians (default) or gradians to degrees.
 
@@ -227,6 +227,15 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 
 = Text =
 
+== @each ==
+'''Syntax:''' <code>$( @each | <list> | <delimiter> | <replacement> )</code>
+
+'''Result:''' Peforms iterative replacement on items in <code>list</code> (where each item is separated using <code>delimiter</code>). Instances of <code>$i</code> in <code>replacement</code> will be replaced with the index (one-based), instances of <code>$v</code> will be replaced with the value of the current item, and variants of <code>$v[0]</code>, <code>$v[$i+1]</code>, etc, will be replaced with the value of that specified item.
+
+'''Example:''' <code>$(@each | 10,20,30 | , | $v+$i )</code> -> <code>11 22 33</code>
+
+'''History:''' Added [[Changelog#050|0.5.0]]
+
 == @encode ==
 '''Syntax:''' <code>$( @encode | <string> )</code>
 
@@ -235,6 +244,15 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''Example:''' <code>$( @encode | <text>=true )</code> -> <code>%3Ctext%3E%3Dtrue</code>
 
 '''History:''' Added [[Changelog#030|0.3.0]]
+
+== @extract ==
+'''Syntax:''' <code>$( @each | <list> | <delimiter> | <index> )</code>
+
+'''Result:''' Extracts an item from the specified <code>index</code> (one-based) from <code>list</code> in which each list item is separated by <code>delimiter</code>.
+
+'''Example:''' <code>$(@extract | A,B,C | , | 1 )</code> -> <code>A</code>
+
+'''History:''' Added [[Changelog#050|0.5.0]]
 
 == @length ==
 '''Syntax:''' <code>$( @length | <string> )</code>
@@ -257,7 +275,7 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 = Color =
 
 == @color ==
-'''Syntax:''' <code>$( @color | <type> | <args> )</code>
+'''Syntax:''' <code>$( @color | <type> | <args> )</code> (alternatively, <code>$( @colour | ... )</code>)
 
 '''Result:''' Outputs a CSS color depending on the value of <code>type</code> (see subsections below)
 
@@ -312,9 +330,18 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 '''History:''' Added [[Changelog#04.7|0.4.7]]
 
 == @colorpart ==
-'''Syntax:''' <code>$( @colorpart | <part> | <color> )</code>
+'''Syntax:''' <code>$( @colorpart | <part> | <color> )</code> (alternatively, <code>$( @colourpart | ... )</code>)
 
 '''Result:''' Outputs CSS color segment <code>part</code> from outputted color function <code>color</code><br>
 Accepted values for <code>part</code>: <code>red</code>, <code>green</code>, <code>blue</code>, or <code>alpha</code> for hex or RGB(A) colors; <code>hue</code>, <code>saturation</code>, <code>lightness</code>, or <code>alpha</code> from HSL(A) colors; all are case insensitive and allow truncated forms (e.g., <code>r</code> or <code>rd</code> for "red").
 
 '''History:''' Added [[Changelog#030|0.3.0]]; more truncated variants and case insensitivity added in [[Changelog#044|0.4.4]]
+
+== @luma ==
+'''Syntax:''' <code>$( @luma | <color> )</code>
+
+'''Result:''' Outputs the relative luminance (between 0 and 1) of a color
+
+'''Example:''' <code>$(@luma | #f05 )</code> -> <code>0.21915877154744204</code>
+
+'''History:''' Added [[Changelog#050|0.5.0]]
