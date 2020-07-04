@@ -102,9 +102,9 @@ NovaSheets includes many built-in [[Syntax#Variables|variables]] which take the 
 == @log ==
 '''Syntax:''' <code>$( @log | <base> | <val> )</code>
 
-'''Result:''' Outputs the logarithm (base <code><base></code>) of <code>val</code>
+'''Result:''' Outputs the logarithm (base <code>base</code>) of <code>val</code>
 
-'''Example:''' <code>$( @log | 100 )</code> -> <code>2</code>
+'''Example:''' <code>$( @log | 2 | 64 )</code> -> <code>6</code>
 
 '''History:''' Added [[Changelog#030|0.3.0]]; <code>base</code> argument added [[Changelog#044|0.4.4]]
 
