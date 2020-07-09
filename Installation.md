@@ -1,29 +1,8 @@
+# [View on website](https://novasheets.netlity.app/install/)
+*This wiki has been discontinued in favour of the above website.*
+
 # Installing NovaSheets
-NovaSheets is installed simply by embedding a JavaScript file into your HTML. This file can be downloaded and hosted locally by you (see [§&nbsp;Downloading](#downloading)) or you can link to the GitHub Pages file directly (see [§&nbsp;Importing](#importing)). That's it!
+NovaSheets is installed simply by embedding a JavaScript file into your HTML. This file can be downloaded and hosted locally by you or you can link to a hosted file directly. That's it!
 
 ## Downloading
 See the [releases](https://github.com/Nixinova/NovaSheets/releases) page of this repository to choose a version to download. Once you have done this you can download one of the files given and add to your project or embed NovaSheets into your project directly using the code provided. For a list of the changes in each version, see either the releases tab or the [Changelog](Changelog) page.
-
-## Importing
-The latest version is **0.5.0** and can be imported using the code below:
-```html
-<script src="https://nixinova.github.io/NovaSheets/src/vers/novasheets-0.5.0.min.js"></script>
-```
-
-While the minified version above is recommended for general use, you can also choose to use the more verbose regular version, which includes comments and the like:
-```html
-<script src="https://nixinova.github.io/NovaSheets/src/vers/novasheets-0.5.0.js"></script>
-```
-
-Alternatively, you can choose to import the main live source code directly, but be warned that it is continually updated and may contain incomplete or buggy features, so use it at your own risk:
-```html
-<script src="https://nixinova.github.io/NovaSheets/src/novasheets.js"></script>
-```
-
-## Browser support
-NovaSheets is supported in all major browsers, including Chrome, Edge (Chromium), Firefox, Opera, and Safari. NovaSheets does not work in Internet Explorer, as it is written using the following features from [ECMAScript 6 (2015)](https://www.w3schools.com/js/js_es6.asp):
-
-- Arrow functions (`=>`)
-- `let` and `const` declarations
-- Rest operator (`...`)
-- RegEx negative lookbehinds (`(?<!.)`/`(?<=.)`)
