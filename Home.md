@@ -1,5 +1,7 @@
-# [View website](https://novasheets.netlify.app)
-*This wiki has been discontinued in favour of the above website.*
+# [View website](https://novasheets.nixinova.com)
+***This wiki has been discontinued in favour of the above website.***
+
+----
 
 # NovaSheets
 
